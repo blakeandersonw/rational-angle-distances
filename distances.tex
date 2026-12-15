@@ -1,0 +1,291 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,textwidth=6.1in,textheight=9.05in,centering,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{microtype}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\hypersetup{pdftitle={Distances at rational angles and short relations among roots of unity}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\cl}{\mathcal C}
+\newcommand{\HH}{\mathsf H}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\supp}{\operatorname{supp}}
+\setlength{\parindent}{1.25em}
+\setlength{\emergencystretch}{1.4em}
+\raggedbottom
+\clubpenalty=10000 \widowpenalty=10000
+\pagestyle{myheadings}
+\markright{\small\itshape Distances at rational angles and short relations among roots of unity}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries Distances at rational angles and short\\[4pt] relations among roots of unity\par}
+\medskip
+{\small Research manuscript \enspace$\cdot$\enspace Draft for verification \enspace$\cdot$\enspace December 2026}
+\end{center}
+\begin{abstract}
+A segment has rational angle if its inclination in degrees is rational.
+Using proportional dissociation of roots of unity, we obtain matching bounds of order $n\log n$ for the maximum number of unit segments of rational angle among $n$ points in the plane.
+For segments of arbitrary positive rational length and rational angle, suppose that each line contains at most $K$ points. With $k=\ceil{\log n/\log K}$, the maximum lies between $cnKk$ and $CnKk\log\log(10k)$ for absolute positive constants $c,C$. In particular, it has order $n^{1+a}$ when $K=\floor{n^a}$ for any fixed $0<a\leq 1$.
+The upper estimate uses a uniform bound on the density of subsets of the $N$th roots of unity in which every $t$ or fewer elements are linearly independent over the rationals. The optimal density in the worst case over $N$ has order $1/\log\log t$.
+\end{abstract}
+\noindent{\small\textit{2020 Mathematics Subject Classification.} Primary 52C10. Secondary 11R18, 05B35.}
+
+\section{Introduction}
+Identify the plane with $\C$ and fix a horizontal axis. A nonzero displacement has rational angle precisely when it can be written as $r\zeta$, where $r>0$ and $\zeta$ is a root of unity. Reversing the displacement does not affect the condition. Count unordered pairs of distinct points, and write $U(n)$ for the maximum number of unit pairs of rational angle in an $n$-point set. Write $R_K(n)$ for the analogous maximum allowing any positive rational length, with at most $K$ points on any line.
+
+Schwartz, Solymosi and de Zeeuw \cite[Theorems 2.1--2.4]{SSZ} bounded both $U(n)$ and $R_2(n)$ by $n^{1+O(1/\sqrt{\log n})}$. They gave a bound of $n^{1+a+O(1/\sqrt{\log n})}$ for $K=\floor{n^a}$ when $0<a<1/2$, and the sharp order $n^{1+a}$ for $1/2\leq a\leq 1$. Their argument compares walks with common endpoints by studying short relations between roots of unity. Here we select the directions \emph{before} counting walks. This distinction allows us to recover the entire set of steps from the endpoint, up to their order.
+
+\begin{theorem}\label{thm:unit}
+We have $U(n)\asymp n\log n$. The same estimate holds if no three points may be collinear.
+\end{theorem}
+
+\begin{theorem}\label{thm:rat}
+For integers $2\leq K\leq n$, put $k=\ceil{\log n/\log K}$. Then
+\[
+ nKk\ll R_K(n)\ll nKk\log\log(10k).
+\]
+Both implied constants are absolute.
+\end{theorem}
+
+In particular, $R_2(n)\ll n\log n\log\log\log n$ for sufficiently large $n$, whereas $R_2(n)\gg n\log n$. For each fixed $0<a\leq 1$ we obtain $R_{\floor{n^a}}(n)\asymp_a n^{1+a}$ as $n\to\infty$. The latter assertion needs only the elementary reduction in Section~\ref{sec:reduction}.
+
+The two upper bounds require different kinds of independence. A set is \emph{dissociated} if distinct subsets have distinct sums. For unit lengths we use the proportional dissociation theorem of the Erd\H{o}s Problems project \cite{L21}. For variable rational lengths, coefficients in a relation can be arbitrary rationals. Write $\mu_N=\{z\in\C:z^N=1\}$ and define
+\[
+ a_t(N)=\max\{\abs{B}:B\subseteq\mu_N,\ \text{every subset of $B$ of size at most $t$ is $\Q$-independent}\}.
+\]
+Here and below, independence concerns the elements of $\C$ as vectors over $\Q$.
+
+\begin{theorem}\label{thm:short}
+For integers $t\to\infty$,
+\[
+ \inf_{N\geq 1}\frac{a_t(N)}{N}\asymp\frac{1}{\log\log t}.
+\]
+\end{theorem}
+
+The upper bound in Theorem~\ref{thm:short} follows from the dimension of a cyclotomic field. For the lower bound, we first discard a fraction of the symbols in the small prime coordinates. In the remaining tensor product we bound the number of minimal dependencies through any fixed column. Two observations are central. Completing sufficiently occupied coordinate lines makes every local relation a sum of line relations. A small random sample then describes a set containing the support of a minimal dependency. A rank estimate controls how many such dependencies that set can contain.
+
+All logarithms are natural unless a base is indicated. Constants in the proof of Theorem~\ref{thm:short} are uniform in the order $N$.
+
+\subsection*{Methodology}
+Blake Anderson initiated the search for an open problem and requested adversarial checks. OpenAI ChatGPT and Codex (GPT-6 family) selected the rational-angle problem, searched the literature, formulated Theorems~\ref{thm:unit}--\ref{thm:short}, developed their proofs and drafted the text and bibliography. Additional model runs examined the arguments for errors. The proofs use no experimental data or numerical certificates. The reported formal verification in \cite{L21} concerns the cited input alone. The proofs in this manuscript have not been formally verified.
+
+\section{From directions to distances}\label{sec:geometry}
+Orient each counted pair arbitrarily for the purpose of selecting edges. The unit directions of the resulting vectors belong to some common $\mu_N$. Given $B\subseteq\mu_N$, multiply $B$ by a uniformly random element of $\mu_N$. Each prescribed direction belongs to this translate with probability $\abs B/N$, regardless of how often that direction occurs. Some translate therefore retains at least this fraction of the edges. Multiplication by a common scalar preserves both notions of independence.
+
+We use a simple pruning observation. In a graph with $E>0$ edges on $n$ vertices, successively delete vertices of current degree less than $E/n$. The process leaves a nonempty graph of minimum degree $d\geq E/n$, since otherwise fewer than $E$ edges would have been removed in total.
+
+\subsection{Unit steps}
+\begin{lemma}\label{lem:walk}
+Let $B\subset\C$ be finite and dissociated. A graph on $n\geq2$ distinct complex numbers in which every edge has displacement in $B\cup(-B)$ has at most $8n\ceil{\log_2 n}$ edges.
+\end{lemma}
+\begin{proof}
+Label each edge by the unique $b\in B$ representing its displacement up to sign. Uniqueness follows from dissociation, which excludes $0$ and opposite pairs. Each vertex has at most two incident edges with any given label.
+
+Assume there is an edge and prune as above. Put $h=\ceil{\log_2 n}$. If $d<4h$ the claim follows. Otherwise, from one fixed vertex there are at least $(d/2)^h$ walks of length $h$ with distinct labels, since fewer than $2h$ choices are forbidden at any step. Choose independent uniform signs $\eps_b$ for the labels and orient every edge of label $b$ in direction $\eps_b b$. Each of the walks follows this orientation with probability $2^{-h}$. Some choice of signs therefore gives at least $(d/4)^h$ directed walks.
+
+Independent sign changes preserve dissociation, as is clear from the equivalent exclusion of nonzero relations with coefficients in $\{-1,0,1\}$. Thus the displacement from the start to the endpoint determines the subset of signed labels. Each ordering specifies all vertices of the walk. There are at most $nh!$ such walks, giving $d\leq4n^{1/h}h\leq8h$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:unit}]
+The external result \cite[claim L21]{L21} states that every finite set of roots of unity has a dissociated subset of at least an absolute positive fraction of its cardinality. Apply this to $\mu_N$ and use the rotation argument. Lemma~\ref{lem:walk} bounds the retained count by $O(n\log n)$, proving the upper bound.
+
+For the lower bound use the Erd\H{o}s--Purdy construction as presented in \cite[Section 5]{SSZ}. Adjoin to the current set a copy translated by a root of unity. A coincidence excludes one translation vector. A mixed collinear triple has two points in one copy and one in the other, so it excludes translation vectors on a line. Finitely many such lines and points miss infinitely many roots of unity. Starting from one point, we may therefore double repeatedly without creating a collinear triple. Each doubling duplicates all previous pairs and joins each point to its translate. After $h$ doublings we have at least $h2^{h-1}$ counted pairs on $2^h$ points. Take $h=\floor{\log_2 n}$ and add points avoiding all lines through previous pairs.
+\end{proof}
+
+\subsection{Variable lengths}
+\begin{proof}[Proof of Theorem~\ref{thm:rat} assuming Theorem~\ref{thm:short}]
+Use the rotation argument with a set independent on every $2k$ of its elements and on all smaller subsets. Theorem~\ref{thm:short} retains a fraction $\gg1/\log\log(10k)$ of the edges. For bounded $k$ one may use a fixed sufficiently large threshold in place of $2k$.
+
+Any two distinct retained labels are nonparallel, since they have modulus one and are independent over $\Q$. Each label occurs on at most $K-1$ edges at a vertex. Prune the retained graph if it has edges. When $d\geq2kK$, at least $(d/2)^k$ walks of length $k$ from one start have distinct labels. Compare two such walks ending at the same point. Subtracting their sums yields a relation with rational coefficients on at most $2k$ labels. Independence forces identical coefficients on every label, with a missing step interpreted as coefficient zero. In particular the endpoint determines both the labels and the signed lengths. Each of the at most $k!$ orderings determines one walk at most. Hence
+\[
+ (d/2)^k\leq nk!,\qquad d\leq2kn^{1/k}\leq2kK.
+\]
+The same degree bound is immediate in the other case. Restoring the discarded fraction proves the upper bound.
+
+For the lower bound put $m=\floor{\log n/\log K}$ and map $\{0,\ldots,K-1\}^m$ into the plane by a real linear map. Choose each basis image to have positive rational length and rational angle. These choices are dense in the space of all maps. We can require injectivity on the grid and preservation of every noncollinear triple. Indeed, each forbidden coincidence or collinearity lies in a proper polynomial zero set. For a noncollinear triple the two differences can be sent to the planar basis, so the determinant polynomial is nonzero. The complement of the finite union of forbidden sets is open and dense.
+
+Every line in the original space contains at most $K$ grid points, by projecting onto a coordinate varying on the line. The image therefore respects the same cap. Each vertex has $m(K-1)$ counted neighbours on coordinate lines. Place $\floor{n/K^m}$ disjoint copies by translation and add individual points to reach $n$, avoiding mixed collinear triples as above. The copies cover at least $n/2$ vertices and $m\geq k/2$. The resulting count is at least $nKk/16$.
+\end{proof}
+
+\section{A reduction to products of simplexes}\label{sec:reduction}
+First take $N=\prod_{p\leq c\log t}p$ over primes $p$, with $c>0$ sufficiently small. Chebyshev's bound for $\sum_{p\leq x}\log p$ gives $N\leq t$ for large $t$. Any admissible subset must then be independent in its entirety. The cyclotomic degree formula and Mertens' product theorem give
+\[
+ \frac{a_t(N)}N\leq\frac{\varphi(N)}N
+ =\prod_{p\leq c\log t}(1-1/p)\ll\frac{1}{\log\log t}.
+\]
+It remains to prove the reverse inequality uniformly in $N$.
+
+For a prime $p$, let $[p]=\{0,\ldots,p-1\}$. A \emph{simplex} on $[p]$ consists of $p$ rational vectors with the single relation, up to scalars, that their sum is zero. The $p$th roots of unity form such a configuration by the cyclotomic polynomial of order $p$. For $p^e$ the roots are a union of $p^{e-1}$ multiplicative cosets of $\mu_p$. The spans of these cosets sum directly, since they span the cyclotomic field and their dimensions sum to $\varphi(p^e)$. For coprime orders $u,v$, multiplication gives a surjection
+\[
+ \Q(\mu_u)\otimes_{\Q}\Q(\mu_v)\longrightarrow\Q(\mu_{uv}).
+\]
+It is an isomorphism by multiplicativity of $\varphi$. This gives the usual tensor description of the cyclotomic configuration, cf.\ \cite{MR}. It suffices to make the same selection in each direct summand.
+
+For the rest of the proof let $t$ be sufficiently large and put $L=\log t$ and $H=L^{30}$. For each prime divisor $p\leq H$ retain any $p-1$ symbols. Their columns are independent, and the total fraction retained is at least
+\[
+ \prod_{p\leq H}(1-1/p)\asymp(\log H)^{-1}\asymp(\log\log t)^{-1}.
+\]
+Call a minimally dependent set of distinct columns a \emph{circuit}. In a circuit of size at most $t$, a coordinate $p>t$ uses fewer than $p$ symbols and hence independent columns. In any coordinate with this independence property the circuit is constant. Indeed, a relation splits over those symbols by applying dual coordinate functionals, and minimality allows only one nonempty part.
+
+It follows that for any set $P$ of primes in $(H,t]$ the remaining task is to select a positive absolute fraction of the grid
+\[
+ G=\prod_{p\in P}[p]
+\]
+containing no circuit of size at most $t$ in its tensor of simplexes. Repeat this selection on all slices described above. The empty product presents no problem. Every circuit in $G$ has size greater than $H$, since a smaller set uses independent symbols on each axis. The same reasoning with cutoff $t$ instead of $H$ already gives positive density for each fixed $t$.
+
+\section{Rank and completion of coordinate lines}\label{sec:rank}
+A coordinate line varies in one coordinate and is fixed in every other coordinate. We use two tensor representations on the same grid, one to control the size of a completion and one to bound the dimension of a space of relations.
+
+\begin{lemma}\label{lem:rank}
+Suppose the $p$th factor consists of $p$ columns of rank $r_p$, any $r_p$ of them independent. If $0<\beta\leq1$ and $r_p\geq p^\beta$ on every axis, the tensor columns indexed by any nonempty subset $W$ have rank at least $\abs W^\beta$.
+\end{lemma}
+\begin{proof}
+Induct on the number of axes, the assertion for a single column being immediate. Slice along one axis and order the slice sizes $s_1\geq\cdots\geq s_p$. The first $r_p$ slices have spans in direct sum. By induction their total rank is at least $\sum_{i\leq r_p}s_i^\beta$. Set $x_i=s_i/\abs W$ and $x_{p+1}=0$. The vector $x$ is a convex combination of the uniform probability vectors on the first $j$ positions, with weights $j(x_j-x_{j+1})$. On each such vector the concave function $\sum_{i\leq r_p}x_i^\beta$ takes the value $\min(j,r_p)j^{-\beta}\geq1$. Concavity gives the claim.
+\end{proof}
+
+For $0<\theta<1$, starting with a set $S$ fill a whole coordinate line of length $p$ whenever it contains at least $\ceil{\theta p}$ present points. Write $\cl_\theta(S)$ for the final set. Every closed superset of $S$ contains each successive set by induction, so the result is independent of the filling order. Put
+\[
+ \delta=L^{-4},\qquad \rho=L^{-4},\qquad \gamma=\delta\rho/4.
+\]
+For $\theta\in\{\delta,\gamma\}$ we have $\ceil{\theta p}\geq\sqrt p$ since $p>H$. Use auxiliary Vandermonde columns on $p$ distinct rational nodes of rank $\ceil{\theta p}$ on each axis. Filling a line preserves the span of the auxiliary columns. Applying Lemma~\ref{lem:rank} with $\beta=1/2$ yields
+\begin{equation}\label{eq:closure}
+ \abs{\cl_\theta(S)}\leq\abs S^2 .
+\end{equation}
+For the original simplex columns we can take $\beta=1-2/(H\log H)$, since $-\log(1-1/p)\leq2/p$. The dimension of their relation space supported on any nonempty $W$ is consequently at most
+\begin{equation}\label{eq:nullity}
+ \abs W-\abs W^\beta\leq\frac{2\log\abs W}{H\log H}\abs W .
+\end{equation}
+Both estimates hold on any subproduct as well.
+
+\section{Relations on a completed set}\label{sec:local}
+Partition the axes into $b=O(L)$ blocks so that $\sum_p1/p\leq1/10$ within each block. Greedily fill a block until the next prime would violate the bound. Each term is below $1/20$, and the harmonic sum through $t$ is $O(L)$. In this section work on the grid of a single block.
+
+\begin{lemma}\label{lem:line}
+If $\abs S\leq t$ and $D=\cl_\delta(S)$, every rational relation supported on $D$ is a linear combination over $\Q$ of the indicator vectors of coordinate lines contained in $D$.
+\end{lemma}
+\begin{proof}
+Use counting measure on the block grid. Write $A_p$ for the orthogonal projection averaging along lines in direction $p$. A simplex can be represented by projecting the standard basis onto the subspace of vectors of coordinate sum zero. Thus its tensor map, up to a change of coordinates on the image, is $\prod_p(I-A_p)$. Each full line indicator belongs to the kernel. Since the matrices are rational it suffices to prove the assertion over $\R$.
+
+If the assertion fails, subtract from a counterexample its orthogonal projection onto the span of all full line indicators in $D$ and normalise. The result is a real function $f$ of squared norm one, supported on $D$, in the kernel and with sum zero along every line contained in $D$. The projections commute. On every joint eigenspace in the kernel at least one $A_p$ has eigenvalue one. Hence
+\begin{equation}\label{eq:contradiction}
+ 1\leq\sum_p\langle f,A_pf\rangle.
+\end{equation}
+
+Let $X$ have distribution $\Pr(X=x)=\abs{f(x)}^2$ and denote Shannon entropy in nats by $\HH$. On a line of positive probability let $q$ be the conditional distribution given the other coordinates. A line contained in $D$ contributes zero to the inner product. On any other line the support size $m$ of $q$ is less than $\delta p$. Dividing the contribution $(\sum f)^2/p$ of this line by its probability gives at most
+\[
+ \frac1p\left(\sum_i\sqrt{q_i}\right)^2
+ \leq\frac2p+\frac{2m}p(1-\max_i q_i)
+ \leq\frac2p+2\delta\HH(q).
+\]
+Indeed, separate a largest summand, apply Cauchy--Schwarz to the rest and use $\HH(q)\geq-\log\max_i q_i\geq1-\max_i q_i$.
+
+Average over lines, then sum over the coordinates. With $X_{-p}$ denoting all coordinates other than $p$, we find
+\[
+ \sum_p\langle f,A_pf\rangle
+ \leq2\sum_p\frac1p+2\delta\sum_p\HH(X_p\mid X_{-p})
+ \leq\frac15+2\delta\log\abs D<1 .
+\]
+The second inequality follows by conditioning only on preceding coordinates in a fixed order and applying the entropy chain rule. The last uses $\abs D\leq t^2$ from \eqref{eq:closure}. This contradicts \eqref{eq:contradiction}.
+\end{proof}
+
+\section{Counting short circuits}\label{sec:count}
+We return to the full grid $G$. Fix a point $x\in G$ and an integer $H<s\leq t$. All estimates of the form $o(s)$ in this section are uniform in $s$, the grid and $x$ as $t\to\infty$.
+
+\begin{lemma}\label{lem:containers}
+There is a family of at most $\exp(o(s))$ subsets $U\subseteq G$ with $\log\abs U=O(L^2)$ such that every circuit of size $s$ containing $x$ is contained in a member of the family.
+\end{lemma}
+\begin{proof}
+Let $F$ be such a circuit. Project $F$ onto the grid of a block and let $S$ be the set of distinct projected points. A singleton projection is determined by $x$. Suppose $\abs S>1$. The columns indexed by $S$ cannot split into two nonempty classes with disjoint spans except for zero. Such a direct sum persists on tensoring with the other blocks, so the relation on $F$ would split into two relations on proper subsets.
+
+Set $D=\cl_\delta(S)$. Make a graph on $D$ by joining points on a common coordinate line contained in $D$. The column spans of its distinct connected components sum directly. Indeed Lemma~\ref{lem:line} expresses every relation as a sum of relations internal to components. Thus $S$ belongs to a single component, and every point of $S$ lies on a full line of $D$.
+
+\smallskip\noindent\emph{Sampling.}
+We claim that some $B\subseteq S$ with $\abs B\leq4\rho s$ has $\cl_\gamma(B)$ containing every full line of $D$. Fix a sequential filling order producing $D$ and append all lines contained in $D$ that have not already appeared. For each line of length $p$ at least $\delta p$ of its points belong to $S$ or to lines earlier on this list. Either at least $\delta p/2$ lie on earlier lines, or at least $\delta p/2$ belong to $S$.
+
+Sample the points of $S$ independently with probability $\rho$. In the second case a Chernoff bound gives at least $\gamma p$ sampled points on that line except with probability at most $\exp(-\rho\delta p/16)$. There are at most $t^3$ listed lines, since $\abs D\leq t^2$ and there are at most $t$ axes. As $\rho\delta p\geq L^{22}$, the probability of any failure tends to zero. Induction along the list now puts every listed line in $\cl_\gamma(B)$. Also $\mathbb E\abs B\leq\rho s$, so Markov's inequality gives a sample meeting both requirements.
+
+\smallskip\noindent\emph{Encoding the closure.}
+Given the block and the projection of $x$, we describe $\cl_\gamma(B)$ in $O((1+\rho s)L)$ bits. Regard each axis as the cyclic group of order $p$. Translations preserve the closure rule. Start with one cluster per sampled point, recording its seed set and closure only up to translation. At each stage, whenever two clusters have points of their closures that differ in at most one coordinate, merge their seed sets in their actual relative positions and recompute the closure of the union. This includes the case of intersecting closures.
+
+For each merge record the two cluster indices, the index of a witnessing point in each closure, and either equality or the differing coordinate and the signed offset modulo its length. From the current translated representatives these data recover the relative translation. Put the first witnessing point at the origin, order points lexicographically, and index new clusters by creation order. By \eqref{eq:closure}, every closure used has size at most $s^2$. There are at most $t$ coordinates, each of size at most $t$, so each merge costs $O(L)$ bits.
+
+At termination the union of all cluster closures in their actual positions is closed. Indeed, any line meeting this union meets at most one cluster closure, by the stopping rule. Thus the union equals $\cl_\gamma(B)$ by minimality and monotonicity of closure. Every full line of $D$ lies in a single cluster closure, and intersecting full lines lie in the same one. Connectedness places all of $S$ in one cluster closure. Since every seed belongs to $S$ and final closures are disjoint, only one cluster remains. A final point index aligns the projection of $x$ with its place in this closure. The sample size, the merge records and this last index give the claimed bit count.
+
+\smallskip\noindent\emph{Combining the blocks.}
+For each nonconstant projection take the closure just described, and for each constant projection take its singleton. Their product $U$ contains $F$. There are $O(L)$ blocks and each set in the product has size at most $s^2$ by \eqref{eq:closure}. Thus $\log\abs U=O(L^2)$. Allowing one flag per block to distinguish the two cases gives at most
+\[
+ \exp\big(O((1+\rho s)L^2)\big)=\exp(o(s))
+\]
+descriptions, since $s>H=L^{30}$ and $\rho=L^{-4}$. Taking the products arising from all valid descriptions proves the lemma.
+\end{proof}
+
+A product $U$ in Lemma~\ref{lem:containers} may have far more than $s$ elements. We count minimal supports in a space of relations instead of counting all $s$-subsets.
+
+\begin{lemma}\label{lem:basis}
+Let $V\subseteq\Q^U$ be a linear space on a nonempty finite index set. Suppose for every $W\subseteq U$ that
+\[
+ \dim\{v\in V:\supp(v)\subseteq W\}\leq\alpha\abs W .
+\]
+For $s\geq1$, the number of size-$s$ supports of nonzero elements of $V$ that are inclusion-minimal among all nonzero supports is at most
+\[
+ 2\sum_{1\leq j\leq 2\alpha s}\abs U^{2j-1}.
+\]
+\end{lemma}
+\begin{proof}
+Assume the family of such supports is nonempty. Give each $u\in U$ weight $w_u$ equal to the fraction of the family containing $u$, so that $\sum_u w_u=s$. Greedily choose a basis of the dual of $V$ among the coordinate functionals, in increasing order of weight. Write $I\subseteq U$ for the resulting indices. For each real threshold $a$, the number chosen with weight at least $a$ equals the dimension left after imposing zero on all coordinates of weight below $a$. Indeed, the functionals already chosen among the latter span them all. This dimension is at most $\alpha\abs{\{u:w_u\geq a\}}$. Integrating over $a\geq0$ gives
+\[
+ \sum_{u\in I}w_u\leq\alpha s.
+\]
+
+Fix this one basis for the entire family. At least half of its supports $F$ satisfy $j=\abs{F\cap I}\leq2\alpha s$, and $j\geq1$ since restriction to $I$ is injective. Specifying $F\cap I$ and imposing zero on the other basis coordinates leaves a space of dimension $j$. Imposing all zero equations outside $F$ cuts that dimension down to one. Otherwise a nonzero linear combination could cancel a further coordinate, contradicting minimality. Therefore $j-1$ of the zero equations suffice to determine the line of coefficients and hence $F$. There are at most $\abs U^j\abs U^{j-1}$ choices of the indices in these two lists. Summing and doubling proves the bound.
+\end{proof}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{thm:short}]
+For each $U$ in Lemma~\ref{lem:containers} take $V$ to be the space of rational relations on its columns. By \eqref{eq:nullity} we may set $\alpha=2\log\abs U/(H\log H)$ in Lemma~\ref{lem:basis}. The minimal nonzero supports are precisely circuits. If the sum in the lemma is nonempty, the logarithm of its bound is
+\[
+ O(\log s+\alpha s\log\abs U)=o(s),
+\]
+since $(\log\abs U)^2=O(L^4)$ and $H=L^{30}$. Lemma~\ref{lem:containers} thus gives at most $\exp(o(s))$ circuits of size $s$ through any fixed point.
+
+Retain each grid point independently with probability $1/2$. Delete all points of all circuits of size at most $t$ that were entirely retained. Conditional on initial retention, a fixed point is deleted with probability at most
+\[
+ \sum_{H<s\leq t}\exp(o(s))\,2^{-(s-1)}=o(1).
+\]
+Indeed, by uniformity the summands are at most $2^{1-s/2}$ for large $t$. The expected final density is at least $1/3$ for sufficiently large $t$. The reduction in Section~\ref{sec:reduction} gives the desired lower bound for every $N$.
+\end{proof}
+
+\section{A remaining question}
+Is $R_K(n)\ll nK\ceil{\log n/\log K}$ uniformly for $2\leq K\leq n$? Already for $K=2$, Theorem~\ref{thm:short} precludes removing the remaining factor by simply increasing the guaranteed density of directions that are independent on every $2k$-element subset and every smaller subset. The extremal orders in that theorem control the selection step. They do not give point configurations witnessing a corresponding loss in the geometric bound.
+
+\begin{thebibliography}{9}
+\bibitem{MR}
+J.~L. Martin and V.~Reiner,
+\href{https://arxiv.org/abs/math/0402206}{Cyclotomic and simplicial matroids},
+\emph{Israel J. Math.} \textbf{150} (2005), 229--240.
+
+\bibitem{L21}
+Plasma AI, Erd\H{o}s Problems project,
+\href{https://erdosproblems.ai/wiki/theory/integer_sequences/L21_roots_of_unity_proportional_dissociation}{The complex roots of unity are proportionately dissociated},
+claim L21, 2026. See also the
+\href{https://erdosproblems.ai/wiki/research/erdos_774/routes/prime_tensor_extraction}{proof for tensors of distinct primes}.
+The formal statement is recorded as \texttt{Erdos.L21.claim}.
+
+\bibitem{SSZ}
+R.~Schwartz, J.~Solymosi and F.~de Zeeuw,
+\href{https://doi.org/10.1112/S0025579311001847}{Rational distances with rational angles},
+\emph{Mathematika} \textbf{58} (2012), 409--418.
+Theorem numbers refer to \href{https://arxiv.org/abs/1008.3671}{arXiv:1008.3671}.
+\end{thebibliography}
+\end{document}
